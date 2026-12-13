@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDP-Shield Lab</title>
+    <style>
+        body { font-family: sans-serif; background: #0f0f23; color: #e0e0e0; padding: 20px; text-align: center; }
+        h1 { background: linear-gradient(90deg,#00f2fe,#4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .scan-btn { padding: 15px 30px; font-size: 1.2rem; background: #4facfe; color: #0f0f23; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin: 20px 0; }
+        .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; margin-top: 20px; text-align: left; }
+        .status-safe { color: #00ff88; font-weight: bold; }
+        .status-danger { color: #ff3d57; font-weight: bold; }
+        .ai-result { margin-top: 15px; padding: 10px; background: #1a1a2e; border-radius: 8px; border-left: 4px solid #4facfe; }
+    </style>
+</head>
+<body>
+    <h1>🛡️ MDP-Shield: Anti-Spy Lab</h1>
+    <p>Edge-AI Threat Detection via Browser Sandbox</p>
+    
+    <button class="scan-btn" id="scanBtn">Mulai Scan Lingkungan</button>
+    
+    <div id="resultArea"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
