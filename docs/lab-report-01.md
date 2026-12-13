@@ -1,5 +1,5 @@
 # MDP-Shield PWA Lab — Laporan Uji Kompetensi #01
-Tanggal: 2026-12-13 | Mesin: VPS Contabo (Tailscale 100.x.y.z)
+Tanggal: 2026-12-13 | Mesin: VPS Contabo (Tailscale 100.120.233.87)
 Klien uji: SM-A325F (adb reverse) + Chrome desktop (ssh -L)
 Backend: Node/Express mock 127.0.0.1:3100, CSP aktif
 
@@ -41,3 +41,9 @@ Klien uji: Chrome desktop (ssh -L) dan SM-A325F (adb reverse).
 | DevTools terbuka, tanpa frame | 2 | High | TEREKAM (Network: POST /api/analyze 200, 0.97-1.61 s) |
 | Framed + DevTools (pre-mitigasi) | 3 | Critical | TEREKAM |
 | Framed (post-mitigasi) | - | - | BLOCKED di level protokol |
+
+## Finding #004 — Operational resilience (addendum 13 Des 2026)
+- Service dipersistenkan: systemd mdp-lab.service (Restart=always, RestartSec=3).
+- Uji self-healing: kill -9 proses node -> is-active=active; /api/health kembali 200 tanpa intervensi manual.
+- Watchdog cron root tiap 5 menit: healthcheck + exposure guard (alert bila 3100 bind 0.0.0.0); log: lab-reports/watchdog.log.
+- Status: VERIFIED.
